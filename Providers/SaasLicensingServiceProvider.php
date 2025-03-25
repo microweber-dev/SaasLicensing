@@ -43,6 +43,9 @@ class SaasLicensingServiceProvider extends BaseModuleServiceProvider
         // Register Microweber module
         // Microweber::module(\Modules\SaasLicensing\Microweber\SaasLicensingModule::class);
 
+
+        $this->app->register(SaasLicensingFilamentAdminPanelProvider::class);
+
     }
 
 }

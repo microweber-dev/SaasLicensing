@@ -1,19 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Modules\SaasLicensing\Http\Controllers\SaasLicensingController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+Route::name('license_server.')
+->prefix('license-server')
+->namespace('MicroweberPackages\Modules\LicenseServer\Http\Controllers\Api')
+->group(function () {
 
-//Route::group([], function () {
-//    Route::resource('saaslicensing', SaasLicensingController::class)->names('saaslicensing');
-//});
+    \Illuminate\Support\Facades\Route::any('validate-legacy', 'LegacyLicenseController@validateLegacy')
+        ->name('validate-legacy');
+
+});
