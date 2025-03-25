@@ -1,11 +1,11 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Traits;
+namespace Modules\SaasLicensing\Traits;
 
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
-use MicroweberPackages\Modules\LicenseServer\Models\LicensableProduct;
+use Modules\SaasLicensing\Models\LicensableProduct;
 
 trait Licensable
 {

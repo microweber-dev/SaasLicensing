@@ -2,8 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
-use MicroweberPackages\Modules\LicenseServer\Services\LicenseService;
-use MicroweberPackages\Modules\LicenseServer\Http\Controllers\Api\AuthController;
+use Modules\SaasLicensing\Services\LicenseService;
+use Modules\SaasLicensing\Http\Controllers\Api\AuthController;
 
 /**
  * Public routes for License Server connector package

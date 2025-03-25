@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Models;
+namespace Modules\SaasLicensing\Models;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 
 use MicroweberPackages\Billing\Models\SubscriptionPlan;
-use MicroweberPackages\Modules\LicenseServer\Traits\Licensable;
+use Modules\SaasLicensing\Traits\Licensable;
 
 use App\Models\User;
 

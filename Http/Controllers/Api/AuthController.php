@@ -1,13 +1,13 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Http\Controllers\Api;
+namespace Modules\SaasLicensing\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 
-use MicroweberPackages\Modules\LicenseServer\Models\IpAddress;
+use Modules\SaasLicensing\Models\IpAddress;
 use LaravelReady\UltimateSupport\Support\IpSupport;
-use MicroweberPackages\Modules\LicenseServer\Services\LicenseService;
-use MicroweberPackages\Modules\LicenseServer\Http\Controllers\ApiBaseController;
+use Modules\SaasLicensing\Services\LicenseService;
+use Modules\SaasLicensing\Http\Controllers\ApiBaseController;
 
 class AuthController extends ApiBaseController
 {

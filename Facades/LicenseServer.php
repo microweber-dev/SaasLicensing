@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Facades;
+namespace Modules\SaasLicensing\Facades;
 
 use Illuminate\Support\Facades\Facade;
 

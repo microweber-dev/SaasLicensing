@@ -1,13 +1,13 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Services;
+namespace Modules\SaasLicensing\Services;
 
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Config;
 
-use MicroweberPackages\Modules\LicenseServer\Models\License;
-use MicroweberPackages\Modules\LicenseServer\Support\DomainSupport;
-use MicroweberPackages\Modules\LicenseServer\Exceptions\LicenseException;
+use Modules\SaasLicensing\Models\License;
+use Modules\SaasLicensing\Support\DomainSupport;
+use Modules\SaasLicensing\Exceptions\LicenseException;
 
 class LicenseService
 {

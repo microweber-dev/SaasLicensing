@@ -10,7 +10,7 @@ use MicroweberPackages\Admin\Filament\FilamentAdminPanelProvider;
 class SaasLicensingFilamentAdminPanelProvider extends FilamentAdminPanelProvider
 {
     public string $filamentId = 'admin-saas-licensing';
-    public string $filamentPath = 'admin/saas-licensing'; 
+    public string $filamentPath = 'admin/saas-licensing';
 
     public function panel(Panel $panel): Panel
     {

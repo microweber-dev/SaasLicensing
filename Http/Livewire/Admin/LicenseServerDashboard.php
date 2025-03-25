@@ -1,9 +1,9 @@
 <?php
-namespace MicroweberPackages\Modules\LicenseServer\Http\Livewire\Admin;
+namespace Modules\SaasLicensing\Http\Livewire\Admin;
 
 use Livewire\Component;
 use Livewire\WithPagination;
-use MicroweberPackages\Modules\LicenseServer\Models\License;
+use Modules\SaasLicensing\Models\License;
 use MicroweberPackages\Modules\Newsletter\Models\NewsletterList;
 
 class LicenseServerDashboard extends Component

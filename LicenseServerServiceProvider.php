@@ -6,12 +6,12 @@ use Illuminate\Routing\Router;
 
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
-use MicroweberPackages\Modules\LicenseServer\Http\Livewire\Admin\LicenseServerDashboard;
-use MicroweberPackages\Modules\LicenseServer\Http\Livewire\Admin\LicenseServerLicensedProducts;
-use MicroweberPackages\Modules\LicenseServer\Support\DomainSupport;
-use MicroweberPackages\Modules\LicenseServer\Services\LicenseService;
-use MicroweberPackages\Modules\LicenseServer\Http\Middleware\DomainGuardMiddleware;
-use MicroweberPackages\Modules\LicenseServer\Http\Middleware\LicenseGuardMiddleware;
+use Modules\SaasLicensing\Http\Livewire\Admin\LicenseServerDashboard;
+use Modules\SaasLicensing\Http\Livewire\Admin\LicenseServerLicensedProducts;
+use Modules\SaasLicensing\Support\DomainSupport;
+use Modules\SaasLicensing\Services\LicenseService;
+use Modules\SaasLicensing\Http\Middleware\DomainGuardMiddleware;
+use Modules\SaasLicensing\Http\Middleware\LicenseGuardMiddleware;
 
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 

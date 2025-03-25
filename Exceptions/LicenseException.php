@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Exceptions;
+namespace Modules\SaasLicensing\Exceptions;
 
 use Exception;
 

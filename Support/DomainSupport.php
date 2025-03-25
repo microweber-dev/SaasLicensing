@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Support;
+namespace Modules\SaasLicensing\Support;
 
 include_once modules_path() . 'license_server/vendor/autoload.php';
 

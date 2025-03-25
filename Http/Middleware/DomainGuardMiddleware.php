@@ -1,13 +1,13 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Http\Middleware;
+namespace Modules\SaasLicensing\Http\Middleware;
 
 use Closure;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 
-use MicroweberPackages\Modules\LicenseServer\Support\DomainSupport;
+use Modules\SaasLicensing\Support\DomainSupport;
 
 class DomainGuardMiddleware
 {

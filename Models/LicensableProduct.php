@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Models;
+namespace Modules\SaasLicensing\Models;
 
 use Illuminate\Support\Facades\Config;
 use Illuminate\Database\Eloquent\Model;

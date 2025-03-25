@@ -3,8 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Config;
 
-use MicroweberPackages\Modules\LicenseServer\Http\Controllers\Api\AuthController;
-use MicroweberPackages\Modules\LicenseServer\Http\Controllers\Api\LegacyLicenseController;
+use Modules\SaasLicensing\Http\Controllers\Api\AuthController;
+use Modules\SaasLicensing\Http\Controllers\Api\LegacyLicenseController;
 
 Route::prefix('api/license-server')
     ->name('license-server.')

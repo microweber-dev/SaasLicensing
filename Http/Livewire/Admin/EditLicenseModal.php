@@ -3,7 +3,7 @@
 namespace MicroweberPackages\Modules\Panel\Http\Livewire\User;
 
 use LivewireUI\Modal\ModalComponent;
-use MicroweberPackages\Modules\LicenseServer\Models\License;
+use Modules\SaasLicensing\Models\License;
 use MicroweberPackages\Modules\Panel\Models\Website;
 use MicroweberPackages\Modules\Panel\Models\WebsiteServerPlan;
 use MicroweberPackages\Modules\Panel\Server\Providers\Structures\ServerAccount;

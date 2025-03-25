@@ -1,9 +1,9 @@
 <?php
-namespace MicroweberPackages\Modules\LicenseServer\Http\Controllers\Admin;
+namespace Modules\SaasLicensing\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use MicroweberPackages\Modules\LicenseServer\Models\ExtendedProduct;
-use MicroweberPackages\Modules\LicenseServer\Services\LicenseService;
+use Modules\SaasLicensing\Models\ExtendedProduct;
+use Modules\SaasLicensing\Services\LicenseService;
 
 class AdminController extends \MicroweberPackages\Admin\Http\Controllers\AdminController {
 

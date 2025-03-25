@@ -1,13 +1,13 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Listeners;
+namespace Modules\SaasLicensing\Listeners;
 
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
-use MicroweberPackages\Modules\LicenseServer\Models\ExtendedSubscriptionPlan;
-use MicroweberPackages\Modules\LicenseServer\Models\LicensedProduct;
-use MicroweberPackages\Modules\LicenseServer\Notifications\UserLicenseActivatedNotification;
-use MicroweberPackages\Modules\LicenseServer\Services\LicenseService;
+use Modules\SaasLicensing\Models\ExtendedSubscriptionPlan;
+use Modules\SaasLicensing\Models\LicensedProduct;
+use Modules\SaasLicensing\Notifications\UserLicenseActivatedNotification;
+use Modules\SaasLicensing\Services\LicenseService;
 use MicroweberPackages\Notification\Models\NotificationMailLog;
 use MicroweberPackages\User\Models\User;
 

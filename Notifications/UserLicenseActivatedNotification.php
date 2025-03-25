@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Notifications;
+namespace Modules\SaasLicensing\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -69,7 +69,7 @@ class UserLicenseActivatedNotification extends Notification
 
         $mail->line('License is only for own use and cannot be resold or shared to any third party.');
         $mail->line('If you share your license key, with someone else, we cannot support your license key anymore.');
-        
+
         return $mail;
     }
 

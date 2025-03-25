@@ -1,0 +1,136 @@
+<?php
+
+namespace Modules\SaasLicensing\Resources\Filament\Resources;
+
+use Filament\Forms;
+use Filament\Tables;
+use Filament\Forms\Form;
+use Filament\Tables\Table;
+use Filament\Resources\Resource;
+use Modules\SaasLicensing\Models\License;
+use App\Models\User;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Toggle;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\BadgeColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\Filter;
+
+class LicenseResource extends Resource
+{
+    protected static ?string $model = License::class;
+    protected static ?string $navigationIcon = 'heroicon-o-key';
+    protected static ?string $navigationGroup = 'Licensing';
+    protected static ?string $navigationLabel = 'Licenses';
+    protected static ?int $navigationSort = 1;
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Select::make('user_id')
+                    ->relationship('user', 'name')
+                    ->required()
+                    ->searchable()
+                    ->preload(),
+                TextInput::make('domain')
+                    ->required()
+                    ->url()
+                    ->maxLength(255),
+                TextInput::make('license_key')
+                    ->required()
+                    ->maxLength(255),
+                Select::make('status')
+                    ->options([
+                        'active' => 'Active',
+                        'expired' => 'Expired',
+                        'suspended' => 'Suspended',
+                    ])
+                    ->required(),
+                DateTimePicker::make('expiration_date')
+                    ->required()
+                    ->native(false),
+                Toggle::make('is_trial')
+                    ->label('Trial License'),
+                Toggle::make('is_lifetime')
+                    ->label('Lifetime License'),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('user.name')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('domain')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('license_key')
+                    ->searchable()
+                    ->sortable()
+                    ->formatStateUsing(fn (string $state): string => Str::mask($state, '*', -20, 13)),
+                BadgeColumn::make('status')
+                    ->colors([
+                        'success' => 'active',
+                        'danger' => 'expired',
+                        'warning' => 'suspended',
+                    ]),
+                TextColumn::make('expiration_date')
+                    ->dateTime()
+                    ->sortable(),
+                TextColumn::make('expires_in')
+                    ->label('Expires In')
+                    ->sortable(),
+                IconColumn::make('is_trial')
+                    ->boolean(),
+                IconColumn::make('is_lifetime')
+                    ->boolean(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                SelectFilter::make('status')
+                    ->options([
+                        'active' => 'Active',
+                        'expired' => 'Expired',
+                        'suspended' => 'Suspended',
+                    ]),
+                Filter::make('expired')
+                    ->query(fn ($query) => $query->where('expiration_date', '<', now())),
+                Filter::make('active')
+                    ->query(fn ($query) => $query->where('expiration_date', '>', now())),
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListLicenses::route('/'),
+            'create' => Pages\CreateLicense::route('/create'),
+            'edit' => Pages\EditLicense::route('/{record}/edit'),
+        ];
+    }
+} 

@@ -1,10 +1,10 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Models;
+namespace Modules\SaasLicensing\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use MicroweberPackages\Billing\Models\SubscriptionPlan;
-use MicroweberPackages\Modules\LicenseServer\Traits\Licensable;
+use Modules\SaasLicensing\Traits\Licensable;
 
 class ExtendedSubscriptionPlan extends SubscriptionPlan
 {

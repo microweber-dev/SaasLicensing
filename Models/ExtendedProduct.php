@@ -1,9 +1,9 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Models;
+namespace Modules\SaasLicensing\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use MicroweberPackages\Modules\LicenseServer\Traits\Licensable;
+use Modules\SaasLicensing\Traits\Licensable;
 use MicroweberPackages\Product\Models\Product;
 
 class ExtendedProduct extends Product

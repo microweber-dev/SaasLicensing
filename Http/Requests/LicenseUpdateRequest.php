@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Http\Requests;
+namespace Modules\SaasLicensing\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace MicroweberPackages\Modules\LicenseServer\Http\Middleware;
+namespace Modules\SaasLicensing\Http\Middleware;
 
 use Closure;
 

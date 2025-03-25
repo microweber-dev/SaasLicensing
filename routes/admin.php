@@ -3,7 +3,7 @@
 Route::name('admin.license_server.')
     ->prefix(ADMIN_PREFIX . '/license-server')
     ->middleware(['admin'])
-    ->namespace('MicroweberPackages\Modules\LicenseServer\Http\Controllers\Admin')
+    ->namespace('Modules\SaasLicensing\Http\Controllers\Admin')
     ->group(function () {
 
         Route::get('/', 'AdminController@index')->name('index');

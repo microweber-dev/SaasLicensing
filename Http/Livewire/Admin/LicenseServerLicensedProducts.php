@@ -1,11 +1,11 @@
 <?php
-namespace MicroweberPackages\Modules\LicenseServer\Http\Livewire\Admin;
+namespace Modules\SaasLicensing\Http\Livewire\Admin;
 
 use Illuminate\Support\Arr;
 use Livewire\Component;
 use Livewire\WithPagination;
 use MicroweberPackages\Billing\Models\SubscriptionPlan;
-use MicroweberPackages\Modules\LicenseServer\Models\LicensedProduct;
+use Modules\SaasLicensing\Models\LicensedProduct;
 use MicroweberPackages\Product\Models\Product;
 
 class LicenseServerLicensedProducts extends Component
