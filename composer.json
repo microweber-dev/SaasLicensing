@@ -1,0 +1,30 @@
+{
+    "name": "modules/saaslicensing",
+    "description": "",
+    "authors": [
+        {
+            "name": "Microweber Team",
+            "email": "info@microweber.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\SaasLicensing\\": "",
+            "Modules\\SaasLicensing\\Database\\Factories\\": "database/factories/",
+            "Modules\\SaasLicensing\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\SaasLicensing\\Tests\\": "Tests/"
+        }
+    }
+}

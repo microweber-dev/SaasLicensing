@@ -1,0 +1,11 @@
+{
+    "name": "SaasLicensing",
+    "alias": "saaslicensing",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SaasLicensing\\Providers\\SaasLicensingServiceProvider"
+    ],
+    "files": []
+}
