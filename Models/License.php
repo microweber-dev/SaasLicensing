@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 use Modules\SaasLicensing\Traits\Licensable;
 
 use App\Models\User;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\SaasLicensing\Resources\Filament\Resources;
+namespace Modules\SaasLicensing\Filament\Resources;
 
 use Filament\Forms;
 use Filament\Tables;
@@ -18,6 +18,7 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\BadgeColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\Filter;
+use Illuminate\Support\Str;
 
 class LicenseResource extends Resource
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\SaasLicensing\Resources\Filament\Resources\LicenseResource\Pages;
+namespace Modules\SaasLicensing\Filament\Resources\LicenseResource\Pages;
 
-use Modules\SaasLicensing\Resources\Filament\Resources\LicenseResource;
+use Modules\SaasLicensing\Filament\Resources\LicenseResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateLicense extends CreateRecord
