@@ -26,13 +26,23 @@ class CreateLsLicensableProductsTable extends Migration
 
                 $table->index(['licensable_id', 'licensable_type']);
 
-                $table->unique(
-                    ['license_id', 'licensable_id', 'licensable_type'],
-                    'ls_licensable_products_licensable_type_licensable_id_index'
-                );
-
                 $table->timestamps();
             });
+        }
+
+        if (Schema::hasTable("ls_licensable_products")) {
+            try {
+            Schema::table("ls_licensable_products", function (Blueprint $table) {
+
+                $table->unique(
+                    ['license_id', 'licensable_id', 'licensable_type'],
+                    'ls_lpl_type_licensable_id_index'
+                );
+
+            });
+            } catch (\Exception $e) {
+                // do nothing
+            }
         }
     }
 

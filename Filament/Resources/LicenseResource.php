@@ -7,6 +7,9 @@ use Filament\Tables;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
+use Modules\SaasLicensing\Filament\Resources\LicenseResource\Pages\CreateLicense;
+use Modules\SaasLicensing\Filament\Resources\LicenseResource\Pages\EditLicense;
+use Modules\SaasLicensing\Filament\Resources\LicenseResource\Pages\ListLicenses;
 use Modules\SaasLicensing\Models\License;
 use App\Models\User;
 use Filament\Forms\Components\Select;
@@ -129,9 +132,9 @@ class LicenseResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListLicenses::route('/'),
-            'create' => Pages\CreateLicense::route('/create'),
-            'edit' => Pages\EditLicense::route('/{record}/edit'),
+            'index' => ListLicenses::route('/'),
+            'create' => CreateLicense::route('/create'),
+            'edit' => EditLicense::route('/{record}/edit'),
         ];
     }
-} 
+}

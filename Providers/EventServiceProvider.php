@@ -3,6 +3,8 @@
 namespace Modules\SaasLicensing\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Modules\Order\Events\OrderWasPaid;
+use Modules\SaasLicensing\Listeners\OrderWasPaidListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -11,7 +13,11 @@ class EventServiceProvider extends ServiceProvider
      *
      * @var array<string, array<int, string>>
      */
-    protected $listen = [];
+    protected $listen = [
+        OrderWasPaid::class => [
+            OrderWasPaidListener::class
+        ],
+    ];
 
     /**
      * Indicates if events should be discovered.

@@ -7,6 +7,9 @@ use Filament\Tables;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
+use Modules\SaasLicensing\Filament\Resources\LicensedProductResource\Pages\CreateLicensedProduct;
+use Modules\SaasLicensing\Filament\Resources\LicensedProductResource\Pages\EditLicensedProduct;
+use Modules\SaasLicensing\Filament\Resources\LicensedProductResource\Pages\ListLicensedProducts;
 use Modules\SaasLicensing\Models\LicensedProduct;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -84,9 +87,9 @@ class LicensedProductResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListLicensedProducts::route('/'),
-            'create' => Pages\CreateLicensedProduct::route('/create'),
-            'edit' => Pages\EditLicensedProduct::route('/{record}/edit'),
+            'index' => ListLicensedProducts::route('/'),
+            'create' => CreateLicensedProduct::route('/create'),
+            'edit' => EditLicensedProduct::route('/{record}/edit'),
         ];
     }
-} 
+}

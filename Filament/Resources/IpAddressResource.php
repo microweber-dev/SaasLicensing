@@ -7,6 +7,9 @@ use Filament\Tables;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
+use Modules\SaasLicensing\Filament\Resources\IpAddressResource\Pages\CreateIpAddress;
+use Modules\SaasLicensing\Filament\Resources\IpAddressResource\Pages\EditIpAddress;
+use Modules\SaasLicensing\Filament\Resources\IpAddressResource\Pages\ListIpAddresses;
 use Modules\SaasLicensing\Models\IpAddress;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -82,9 +85,9 @@ class IpAddressResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListIpAddresses::route('/'),
-            'create' => Pages\CreateIpAddress::route('/create'),
-            'edit' => Pages\EditIpAddress::route('/{record}/edit'),
+            'index' => ListIpAddresses::route('/'),
+            'create' => CreateIpAddress::route('/create'),
+            'edit' => EditIpAddress::route('/{record}/edit'),
         ];
     }
-} 
+}
