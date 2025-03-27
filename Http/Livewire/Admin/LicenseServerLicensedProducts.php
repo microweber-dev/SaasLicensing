@@ -4,9 +4,9 @@ namespace Modules\SaasLicensing\Http\Livewire\Admin;
 use Illuminate\Support\Arr;
 use Livewire\Component;
 use Livewire\WithPagination;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 use Modules\SaasLicensing\Models\LicensedProduct;
-use MicroweberPackages\Product\Models\Product;
+use Modules\Product\Models\Product;
 
 class LicenseServerLicensedProducts extends Component
 {

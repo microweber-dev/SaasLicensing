@@ -11,10 +11,15 @@ use Modules\SaasLicensing\Filament\Resources\LicensedProductResource\Pages\Creat
 use Modules\SaasLicensing\Filament\Resources\LicensedProductResource\Pages\EditLicensedProduct;
 use Modules\SaasLicensing\Filament\Resources\LicensedProductResource\Pages\ListLicensedProducts;
 use Modules\SaasLicensing\Models\LicensedProduct;
+use Modules\Product\Models\Product;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Forms\Get;
+use Filament\Forms\Set;
+use Illuminate\Support\Str;
 
 class LicensedProductResource extends Resource
 {
@@ -30,13 +35,59 @@ class LicensedProductResource extends Resource
             ->schema([
                 Select::make('licensable_type')
                     ->options([
-                        'products' => 'Products',
+                        'product' => 'Product',
                         'subscription_plans' => 'Subscription Plans',
                     ])
-                    ->required(),
-                TextInput::make('licensable_id')
                     ->required()
-                    ->numeric(),
+                    ->live(),
+                Select::make('licensable_id')
+                    ->options(function (callable $get) {
+                        $type = $get('licensable_type');
+                        if ($type === 'subscription_plans') {
+                            return SubscriptionPlan::pluck('name', 'id')->toArray();
+                        } elseif ($type === 'product') {
+                            return Product::active()->pluck('title', 'id')->toArray();
+                        }
+                        return [];
+                    })
+                    ->required()
+                    ->searchable()
+                    ->preload()
+                    ->live(),
+                TextInput::make('licensable_prefix')
+                    ->label('License Prefix')
+                    ->placeholder('Enter a prefix for license keys')
+                    ->helperText('This prefix will be used when generating license keys')
+                    ->maxLength(50)
+                    ->afterStateUpdated(function ($state, callable $set, Get $get) {
+                        if (!empty($state)) {
+                            $set('licensable_prefix', self::generatePrefix($state));
+                        }
+                    })
+                    ->reactive()
+                    ->afterStateHydrated(function ($component, $state, Get $get, Set $set) {
+                        $type = $get('licensable_type');
+                        $id = $get('licensable_id');
+
+                        if (empty($state) && $type && $id) {
+                            $prefix = '';
+                            if ($type === 'product') {
+                                $product = Product::find($id);
+                                if ($product) {
+                                    $prefix = self::generatePrefix($product->title);
+                                }
+                            } elseif ($type === 'subscription_plans') {
+                                $plan = SubscriptionPlan::find($id);
+                                if ($plan) {
+                                    $prefix = self::generatePrefix($plan->name);
+                                }
+                            }
+
+                            if (!empty($prefix)) {
+                                $set('licensable_prefix', $prefix);
+                            }
+                        }
+                    }),
             ]);
     }
 
@@ -51,6 +102,10 @@ class LicensedProductResource extends Resource
                     ->label('Product Name')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('licensable_prefix')
+                    ->label('License Prefix')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('licensable_id')
                     ->label('ID')
                     ->sortable(),
@@ -62,7 +117,7 @@ class LicensedProductResource extends Resource
             ->filters([
                 SelectFilter::make('licensable_type')
                     ->options([
-                        'products' => 'Products',
+                        'product' => 'Product',
                         'subscription_plans' => 'Subscription Plans',
                     ]),
             ])
@@ -75,6 +130,14 @@ class LicensedProductResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    protected static function generatePrefix($string)
+    {
+        $string = str_replace('-', '', $string);
+        $string = Str::slug($string);
+
+        return $string;
     }
 
     public static function getRelations(): array

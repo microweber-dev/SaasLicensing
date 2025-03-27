@@ -24,7 +24,8 @@ use Filament\Tables\Filters\Filter;
 use Illuminate\Support\Str;
 use Modules\SaasLicensing\Services\LicenseService;
 use Modules\SaasLicensing\Models\LicensedProduct;
-use App\Models\ExtendedSubscriptionPlan;
+use Modules\Product\Models\Product;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
@@ -48,6 +49,7 @@ class LicenseResource extends Resource
                     ->preload(),
                 Select::make('licensable_type')
                     ->options([
+                        'product' => 'Product',
                         'subscription_plans' => 'Subscription Plans',
                     ])
                     ->required()
@@ -56,13 +58,16 @@ class LicenseResource extends Resource
                     ->options(function (callable $get) {
                         $type = $get('licensable_type');
                         if ($type === 'subscription_plans') {
-                            return ExtendedSubscriptionPlan::pluck('name', 'id')->toArray();
+                            return SubscriptionPlan::pluck('name', 'id')->toArray();
+                        } elseif ($type === 'product') {
+                            return Product::active()->pluck('title', 'id')->toArray();
                         }
                         return [];
                     })
                     ->required()
                     ->searchable()
-                    ->preload(),
+                    ->preload()
+                    ->live(),
                 TextInput::make('domain')
                     ->required()
                     ->url()
@@ -89,7 +94,28 @@ class LicenseResource extends Resource
                                             . '-' . Str::random(6)
                                             . '-' . Str::random(6);
                                     } else {
-                                        $licenseKey = Str::uuid()->toString();
+                                        // Generate a prefix if no licensed product exists
+                                        $prefix = '';
+                                        if ($type === 'product') {
+                                            $product = Product::find($id);
+                                            if ($product) {
+                                                $prefix = self::generatePrefix($product->title);
+                                            }
+                                        } elseif ($type === 'subscription_plans') {
+                                            $plan = SubscriptionPlan::find($id);
+                                            if ($plan) {
+                                                $prefix = self::generatePrefix($plan->name);
+                                            }
+                                        }
+
+                                        if (!empty($prefix)) {
+                                            $licenseKey = $prefix
+                                                . '-' . Str::random(6)
+                                                . '-' . Str::random(6)
+                                                . '-' . Str::random(6);
+                                        } else {
+                                            $licenseKey = Str::uuid()->toString();
+                                        }
                                     }
                                 } else {
                                     $licenseKey = Str::uuid()->toString();
@@ -171,6 +197,14 @@ class LicenseResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    protected static function generatePrefix($string)
+    {
+        $string = str_replace('-', '', $string);
+        $string = Str::slug($string);
+
+        return $string;
     }
 
     public static function getRelations(): array
