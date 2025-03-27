@@ -14,8 +14,8 @@ class CreateLsLicensesTable extends Migration
      */
     public function up()
     {
-        if (!Schema::hasTable('licenses')) {
-            Schema::create('licenses', function (Blueprint $table) {
+        if (!Schema::hasTable('ls_licenses')) {
+            Schema::create('ls_licenses', function (Blueprint $table) {
                 $table->bigIncrements('id');
 
                 $table->integer('user_id');
@@ -41,8 +41,8 @@ class CreateLsLicensesTable extends Migration
      */
     public function down()
     {
-        if (Schema::hasTable('licenses')) {
-            Schema::table('licenses', function (Blueprint $table) {
+        if (Schema::hasTable('ls_licenses')) {
+            Schema::table('ls_licenses', function (Blueprint $table) {
                 $table->dropIfExists();
             });
         }

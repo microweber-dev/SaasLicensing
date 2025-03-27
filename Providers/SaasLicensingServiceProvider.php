@@ -4,7 +4,9 @@ namespace Modules\SaasLicensing\Providers;
 
 use Filament\Facades\Filament;
 use Filament\Navigation\NavigationItem;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Route;
 use MicroweberPackages\LaravelModules\Providers\BaseModuleServiceProvider;
@@ -51,6 +53,8 @@ class SaasLicensingServiceProvider extends BaseModuleServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'database/migrations'));
+
+
        // $this->loadRoutesFrom(module_path($this->moduleName, 'routes/web.php'));
 
         // Register filament page for Microweber module settings
