@@ -22,6 +22,12 @@ use Filament\Tables\Columns\BadgeColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\Filter;
 use Illuminate\Support\Str;
+use Modules\SaasLicensing\Services\LicenseService;
+use Modules\SaasLicensing\Models\LicensedProduct;
+use App\Models\ExtendedSubscriptionPlan;
+use Filament\Forms\Components\Actions\Action;
+use Filament\Forms\Get;
+use Filament\Forms\Set;
 
 class LicenseResource extends Resource
 {
@@ -40,13 +46,58 @@ class LicenseResource extends Resource
                     ->required()
                     ->searchable()
                     ->preload(),
+                Select::make('licensable_type')
+                    ->options([
+                        'subscription_plans' => 'Subscription Plans',
+                    ])
+                    ->required()
+                    ->live(),
+                Select::make('licensable_id')
+                    ->options(function (callable $get) {
+                        $type = $get('licensable_type');
+                        if ($type === 'subscription_plans') {
+                            return ExtendedSubscriptionPlan::pluck('name', 'id')->toArray();
+                        }
+                        return [];
+                    })
+                    ->required()
+                    ->searchable()
+                    ->preload(),
                 TextInput::make('domain')
                     ->required()
                     ->url()
                     ->maxLength(255),
                 TextInput::make('license_key')
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->suffixAction(
+                        Action::make('generate')
+                            ->label('Generate')
+                            ->icon('heroicon-o-key')
+                            ->action(function (Get $get, Set $set) {
+                                $type = $get('licensable_type');
+                                $id = $get('licensable_id');
+
+                                if ($type && $id) {
+                                    $licensedProduct = LicensedProduct::where('licensable_type', $type)
+                                        ->where('licensable_id', $id)
+                                        ->first();
+
+                                    if ($licensedProduct && !empty($licensedProduct->licensable_prefix)) {
+                                        $licenseKey = $licensedProduct->licensable_prefix
+                                            . '-' . Str::random(6)
+                                            . '-' . Str::random(6)
+                                            . '-' . Str::random(6);
+                                    } else {
+                                        $licenseKey = Str::uuid()->toString();
+                                    }
+                                } else {
+                                    $licenseKey = Str::uuid()->toString();
+                                }
+
+                                $set('license_key', $licenseKey);
+                            })
+                    ),
                 Select::make('status')
                     ->options([
                         'active' => 'Active',
