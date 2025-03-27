@@ -3,13 +3,13 @@
 namespace Modules\SaasLicensing\Filament\Resources\LicenseResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
+use MicroweberPackages\Notification\Models\NotificationMailLog;
 use Modules\SaasLicensing\Filament\Resources\LicenseResource;
+use Modules\SaasLicensing\Models\ExtendedSubscriptionPlan;
+use Modules\SaasLicensing\Notifications\UserLicenseActivatedNotification;
 use Modules\SaasLicensing\Services\LicenseService;
 use Modules\SaasLicensing\Models\License;
 use App\Models\User;
-use App\Models\ExtendedSubscriptionPlan;
-use App\Notifications\UserLicenseActivatedNotification;
-use App\Models\NotificationMailLog;
 use Illuminate\Support\Facades\Notification;
 
 class CreateLicense extends CreateRecord
@@ -42,6 +42,10 @@ class CreateLicense extends CreateRecord
                     }
                 }
             }
+        }
+
+        if (!$licensableModel) {
+            throw new \Exception('Licensable model not found');
         }
 
         $license = LicenseService::addLicense(
