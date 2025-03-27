@@ -70,7 +70,6 @@ class LicenseResource extends Resource
                     ->live(),
                 TextInput::make('domain')
                     ->required()
-                    ->url()
                     ->maxLength(255),
                 TextInput::make('license_key')
                     ->required()

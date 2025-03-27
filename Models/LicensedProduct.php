@@ -3,24 +3,29 @@
 namespace Modules\SaasLicensing\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use MicroweberPackages\Billing\Models\SubscriptionPlan;
-use MicroweberPackages\Product\Models\Product;
+use Modules\Product\Models\Product;
+use Modules\SaasBilling\Models\SubscriptionPlan;
 
 class LicensedProduct extends Model
 {
     protected $table = 'ls_licensed_products';
 
+    protected $fillable = [
+        'license_id',
+        'licensable_id',
+        'licensable_type',
+        'licensable_prefix',
+    ];
+
     public function licensableTypeName()
     {
         $licensableType = $this->licensable_type;
         if ($licensableType == 'products') {
-            return 'Products';
+            return $this->hasOneThrough(Product::class, 'licensable_id');
         }
         if ($licensableType == 'subscription_plans') {
-            return 'Subscription Plans';
+            return $this->hasOneThrough(SubscriptionPlan::class, 'licensable_id');
         }
-
-        return 'Unknown';
     }
 
     public function title() {

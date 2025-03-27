@@ -21,15 +21,6 @@ class LicenseListWidget extends BaseWidget
         return $table
             ->query(
                 License::query()
-                    ->when($this->getTableFiltersFormData(), function (Builder $query, array $data): Builder {
-                        if (!empty($data['status'])) {
-                            $query->where('status', $data['status']);
-                        }
-                        if (!empty($data['keyword'])) {
-                            $query->where('domain', 'like', '%' . $data['keyword'] . '%');
-                        }
-                        return $query;
-                    })
             )
             ->columns([
                 Tables\Columns\TextColumn::make('domain')
@@ -78,4 +69,4 @@ class LicenseListWidget extends BaseWidget
             ->defaultSort('created_at', 'desc')
             ->paginated();
     }
-} 
+}

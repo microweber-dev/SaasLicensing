@@ -95,13 +95,13 @@ class LicensedProductResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('licensableTypeName')
-                    ->label('Type')
-                    ->sortable(),
-                TextColumn::make('title')
-                    ->label('Product Name')
-                    ->searchable()
-                    ->sortable(),
+//                TextColumn::make('licensableTypeName')
+//                    ->label('Type')
+//                    ->sortable(),
+//                TextColumn::make('title')
+//                    ->label('Product Name')
+//                    ->searchable()
+//                    ->sortable(),
                 TextColumn::make('licensable_prefix')
                     ->label('License Prefix')
                     ->searchable()
