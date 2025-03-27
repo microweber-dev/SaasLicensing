@@ -36,7 +36,7 @@ class LicenseResource extends Resource
         return $form
             ->schema([
                 Select::make('user_id')
-                    ->relationship('user', 'name')
+                    ->relationship('user', 'email')
                     ->required()
                     ->searchable()
                     ->preload(),
